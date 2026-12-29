@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>Ashen Corridor recorder</title></head>
+<body style="margin:0;background:#000">
+<canvas id="c" width="640" height="360"></canvas>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var src = q.get("src") || "dist/game.js";
+  window.__ready = false;
+  var s = document.createElement("script");
+  s.src = src;
+  s.onload = function () { window.__ready = true; };
+  document.head.appendChild(s);
+})();
+</script>
+<script>
+window.__rec = {
+  load: function (scene, seed, maxFrames) {
+    var tr = AC.Trace.recordTrace(scene, seed, maxFrames || 900);
+    window.__tr = tr;
+    return { frames: tr.frames, result: tr.result, digest: AC.Trace.traceDigest(tr) };
+  },
+  draw: function (i) {
+    AC.draw(document.getElementById("c").getContext("2d"), window.__tr.states[i]);
+    return i;
+  },
+  dataurl: function (i, q) {
+    AC.draw(document.getElementById("c").getContext("2d"), window.__tr.states[i]);
+    return document.getElementById("c").toDataURL("image/jpeg", q || 0.8);
+  },
+  ascii: function (i) { return AC.Trace.asciiFrame(window.__tr.states[i]); }
+};
+</script>
+</body>
+</html>

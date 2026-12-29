@@ -1,0 +1,15 @@
+{
+  "name": "ashen-corridor",
+  "version": "0.3.0",
+  "private": true,
+  "description": "灰烬回廊 — 自研 2D 动作 Roguelite（TypeScript + 轻量引擎，无外部运行时依赖）",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "smoke": "node tools/smoke.js",
+    "test": "node tests/run_tests.js",
+    "serve": "node tools/serve.js"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3"
+  }
+}

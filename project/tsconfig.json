@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2019",
+    "module": "none",
+    "outFile": "dist/game.js",
+    "strict": false,
+    "removeComments": false,
+    "lib": ["ES2019", "DOM"]
+  },
+  "include": ["src/**/*.ts"]
+}
