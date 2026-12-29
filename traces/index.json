@@ -1,7 +1,7 @@
 {
  "bundle_id": "16699",
  "generated_at": "2026-12-29",
- "note": "ClawHunt #16699 游玩轨迹索引：3 个版本 tag x 4 个场景 = 12 条轨迹；每条含 video.mp4 / state.jsonl / input.json / result.json / keyframes/",
+ "note": "ClawHunt #16699 游玩轨迹索引：3 个版本 tag × 4 个场景 = 12 条场景轨迹 + 1 条 v0.3 四场景连战整局 (v0.3__fullrun) + 1 条 v0.3 挂机败北 (v0.3__throne_defeat)，共 14 条",
  "fps": 30,
  "tick_hz": 60,
  "versions": [
@@ -41,55 +41,8 @@
  ],
  "traces": [
   {
-   "id": "v0.1__hall",
-   "tag": "v0.1",
-   "version": "0.1.0",
-   "commit": "b07540b",
-   "commit_full": "b07540b2cd2943f2c6c211d46a74b37a352437e0",
-   "scene_id": "hall",
-   "scene_name": "灰烬前厅",
-   "seed": 16699,
-   "fps": 30,
-   "tick_hz": 60,
-   "frames": 104,
-   "duration_ms": 3467,
-   "outcome": "clear",
-   "score": 230,
-   "kills": 3,
-   "hp_end": 100,
-   "rank": null,
-   "digest": "8b4328b0",
-   "input_events": 36,
-   "keyframes": [
-    "traces/v0.1__hall/keyframes/frame_00000.png",
-    "traces/v0.1__hall/keyframes/frame_00052.png",
-    "traces/v0.1__hall/keyframes/frame_00103.png"
-   ],
-   "files": {
-    "video": {
-     "path": "traces/v0.1__hall/video.mp4",
-     "bytes": 56102,
-     "sha256": "1daa4ae5d0c11f7de35509448cc30c93ad5e42fc840be039891cc31bd6857d06"
-    },
-    "state": {
-     "path": "traces/v0.1__hall/state.jsonl",
-     "bytes": 26239,
-     "sha256": "cbe8e91b79479842586227bbebf8fcedf8087512724b237dfcd6957ddb0f8fcc"
-    },
-    "input": {
-     "path": "traces/v0.1__hall/input.json",
-     "bytes": 4875,
-     "sha256": "338bdc201a799d1e77cea8925e2936cab2a42985c61df1cc5c5bd3b518d42fe0"
-    },
-    "result": {
-     "path": "traces/v0.1__hall/result.json",
-     "bytes": 221,
-     "sha256": "90f194cbfe4069b43382b7c97d6f3bfb06338d54cb15492147a948800604bc98"
-    }
-   }
-  },
-  {
    "id": "v0.1__forge",
+   "kind": "scene",
    "tag": "v0.1",
    "version": "0.1.0",
    "commit": "b07540b",
@@ -137,7 +90,57 @@
    }
   },
   {
+   "id": "v0.1__hall",
+   "kind": "scene",
+   "tag": "v0.1",
+   "version": "0.1.0",
+   "commit": "b07540b",
+   "commit_full": "b07540b2cd2943f2c6c211d46a74b37a352437e0",
+   "scene_id": "hall",
+   "scene_name": "灰烬前厅",
+   "seed": 16699,
+   "fps": 30,
+   "tick_hz": 60,
+   "frames": 104,
+   "duration_ms": 3467,
+   "outcome": "clear",
+   "score": 230,
+   "kills": 3,
+   "hp_end": 100,
+   "rank": null,
+   "digest": "8b4328b0",
+   "input_events": 36,
+   "keyframes": [
+    "traces/v0.1__hall/keyframes/frame_00000.png",
+    "traces/v0.1__hall/keyframes/frame_00052.png",
+    "traces/v0.1__hall/keyframes/frame_00103.png"
+   ],
+   "files": {
+    "video": {
+     "path": "traces/v0.1__hall/video.mp4",
+     "bytes": 56102,
+     "sha256": "1daa4ae5d0c11f7de35509448cc30c93ad5e42fc840be039891cc31bd6857d06"
+    },
+    "state": {
+     "path": "traces/v0.1__hall/state.jsonl",
+     "bytes": 26239,
+     "sha256": "cbe8e91b79479842586227bbebf8fcedf8087512724b237dfcd6957ddb0f8fcc"
+    },
+    "input": {
+     "path": "traces/v0.1__hall/input.json",
+     "bytes": 4875,
+     "sha256": "338bdc201a799d1e77cea8925e2936cab2a42985c61df1cc5c5bd3b518d42fe0"
+    },
+    "result": {
+     "path": "traces/v0.1__hall/result.json",
+     "bytes": 221,
+     "sha256": "90f194cbfe4069b43382b7c97d6f3bfb06338d54cb15492147a948800604bc98"
+    }
+   }
+  },
+  {
    "id": "v0.1__sink",
+   "kind": "scene",
    "tag": "v0.1",
    "version": "0.1.0",
    "commit": "b07540b",
@@ -186,6 +189,7 @@
   },
   {
    "id": "v0.1__throne",
+   "kind": "scene",
    "tag": "v0.1",
    "version": "0.1.0",
    "commit": "b07540b",
@@ -233,7 +237,59 @@
    }
   },
   {
+   "id": "v0.2__forge",
+   "kind": "scene",
+   "tag": "v0.2",
+   "version": "0.2.0",
+   "commit": "80c5f2a",
+   "commit_full": "80c5f2a2410e38101c90b16b51b0fe59dee852e5",
+   "scene_id": "forge",
+   "scene_name": "熔炉回廊",
+   "seed": 16700,
+   "fps": 30,
+   "tick_hz": 60,
+   "frames": 157,
+   "duration_ms": 5233,
+   "outcome": "clear",
+   "score": 200,
+   "kills": 4,
+   "hp_end": 60,
+   "rank": null,
+   "digest": "fe5be9c7",
+   "input_events": 133,
+   "keyframes": [
+    "traces/v0.2__forge/keyframes/frame_00000.png",
+    "traces/v0.2__forge/keyframes/frame_00078.png",
+    "traces/v0.2__forge/keyframes/frame_00107.png",
+    "traces/v0.2__forge/keyframes/frame_00149.png",
+    "traces/v0.2__forge/keyframes/frame_00156.png"
+   ],
+   "files": {
+    "video": {
+     "path": "traces/v0.2__forge/video.mp4",
+     "bytes": 74638,
+     "sha256": "93e0a043f5ceb4df7cb87c01205efb82af0b8283ab317e66a2f5dedda7f91fdf"
+    },
+    "state": {
+     "path": "traces/v0.2__forge/state.jsonl",
+     "bytes": 41792,
+     "sha256": "3d0c3e393c235f0d18a9ea6f8dad73121aa0067a4e3775ab848e30a17cc5fc14"
+    },
+    "input": {
+     "path": "traces/v0.2__forge/input.json",
+     "bytes": 13383,
+     "sha256": "2b9772fe341ffa5fc47064889fb8c03ddba4f83cba58e933567ad0659e519907"
+    },
+    "result": {
+     "path": "traces/v0.2__forge/result.json",
+     "bytes": 221,
+     "sha256": "5d14862538ae542e1029f3823cbe3d6f6dcd43c24648dc1967d521670593649d"
+    }
+   }
+  },
+  {
    "id": "v0.2__hall",
+   "kind": "scene",
    "tag": "v0.2",
    "version": "0.2.0",
    "commit": "80c5f2a",
@@ -281,55 +337,8 @@
    }
   },
   {
-   "id": "v0.2__forge",
-   "tag": "v0.2",
-   "version": "0.2.0",
-   "commit": "80c5f2a",
-   "commit_full": "80c5f2a2410e38101c90b16b51b0fe59dee852e5",
-   "scene_id": "forge",
-   "scene_name": "熔炉回廊",
-   "seed": 16700,
-   "fps": 30,
-   "tick_hz": 60,
-   "frames": 157,
-   "duration_ms": 5233,
-   "outcome": "clear",
-   "score": 200,
-   "kills": 4,
-   "hp_end": 60,
-   "rank": null,
-   "digest": "fe5be9c7",
-   "input_events": 133,
-   "keyframes": [
-    "traces/v0.2__forge/keyframes/frame_00000.png",
-    "traces/v0.2__forge/keyframes/frame_00078.png",
-    "traces/v0.2__forge/keyframes/frame_00156.png"
-   ],
-   "files": {
-    "video": {
-     "path": "traces/v0.2__forge/video.mp4",
-     "bytes": 74638,
-     "sha256": "93e0a043f5ceb4df7cb87c01205efb82af0b8283ab317e66a2f5dedda7f91fdf"
-    },
-    "state": {
-     "path": "traces/v0.2__forge/state.jsonl",
-     "bytes": 41792,
-     "sha256": "3d0c3e393c235f0d18a9ea6f8dad73121aa0067a4e3775ab848e30a17cc5fc14"
-    },
-    "input": {
-     "path": "traces/v0.2__forge/input.json",
-     "bytes": 13383,
-     "sha256": "2b9772fe341ffa5fc47064889fb8c03ddba4f83cba58e933567ad0659e519907"
-    },
-    "result": {
-     "path": "traces/v0.2__forge/result.json",
-     "bytes": 221,
-     "sha256": "5d14862538ae542e1029f3823cbe3d6f6dcd43c24648dc1967d521670593649d"
-    }
-   }
-  },
-  {
    "id": "v0.2__sink",
+   "kind": "scene",
    "tag": "v0.2",
    "version": "0.2.0",
    "commit": "80c5f2a",
@@ -351,6 +360,7 @@
    "keyframes": [
     "traces/v0.2__sink/keyframes/frame_00000.png",
     "traces/v0.2__sink/keyframes/frame_00112.png",
+    "traces/v0.2__sink/keyframes/frame_00222.png",
     "traces/v0.2__sink/keyframes/frame_00223.png"
    ],
    "files": {
@@ -378,6 +388,7 @@
   },
   {
    "id": "v0.2__throne",
+   "kind": "scene",
    "tag": "v0.2",
    "version": "0.2.0",
    "commit": "80c5f2a",
@@ -425,7 +436,141 @@
    }
   },
   {
+   "id": "v0.3__forge",
+   "kind": "scene",
+   "tag": "v0.3",
+   "version": "0.3.0",
+   "commit": "96b795a",
+   "commit_full": "96b795a6f71c5e4bd566e13f8565308d46f35b93",
+   "scene_id": "forge",
+   "scene_name": "熔炉回廊",
+   "seed": 16701,
+   "fps": 30,
+   "tick_hz": 60,
+   "frames": 157,
+   "duration_ms": 5233,
+   "outcome": "clear",
+   "score": 200,
+   "kills": 4,
+   "hp_end": 60,
+   "rank": "A",
+   "digest": "c05ba893",
+   "input_events": 137,
+   "keyframes": [
+    "traces/v0.3__forge/keyframes/frame_00000.png",
+    "traces/v0.3__forge/keyframes/frame_00078.png",
+    "traces/v0.3__forge/keyframes/frame_00149.png",
+    "traces/v0.3__forge/keyframes/frame_00156.png"
+   ],
+   "files": {
+    "video": {
+     "path": "traces/v0.3__forge/video.mp4",
+     "bytes": 75310,
+     "sha256": "b303dd7239df01c1f6bf05ac415e4dcc5efe10efda5cb999865fdb3cd5faea6a"
+    },
+    "state": {
+     "path": "traces/v0.3__forge/state.jsonl",
+     "bytes": 41790,
+     "sha256": "2500fdeaea206f95444b43f8de8e38e6e1f7bc7026eaf64ea95fa7d0ab775964"
+    },
+    "input": {
+     "path": "traces/v0.3__forge/input.json",
+     "bytes": 13658,
+     "sha256": "5d21307be08d1f388f85a4c8d91e28e04447ca9be0d436b73a4ced8e2916ab8c"
+    },
+    "result": {
+     "path": "traces/v0.3__forge/result.json",
+     "bytes": 235,
+     "sha256": "f5532df2e3055276213177470bd55fd66416ae6a72af170209626e787859b3e3"
+    }
+   }
+  },
+  {
+   "id": "v0.3__fullrun",
+   "kind": "fullrun",
+   "tag": "v0.3",
+   "version": "0.3.0",
+   "commit": "dc06633",
+   "commit_full": "dc066337bdc8ec57c6e4702d33bb65166e1c4a69",
+   "scene_id": "fullrun",
+   "scene_name": "四场景连战整局（hall→forge→sink→throne）",
+   "seed": 20261229,
+   "fps": 30,
+   "tick_hz": 60,
+   "frames": 607,
+   "duration_ms": 20233,
+   "outcome": "clear",
+   "score": 904,
+   "kills": 12,
+   "hp_end": 100,
+   "rank": "S",
+   "digest": "aca058ac",
+   "input_events": 220,
+   "keyframes": [
+    "traces/v0.3__fullrun/keyframes/frame_00000.png",
+    "traces/v0.3__fullrun/keyframes/frame_00303.png",
+    "traces/v0.3__fullrun/keyframes/frame_00606.png"
+   ],
+   "files": {
+    "video": {
+     "path": "traces/v0.3__fullrun/video.mp4",
+     "bytes": 358695,
+     "sha256": "b51dbe7dc6a496685f635df10d5c45c4a8703cd350c18005345edeacc798c7f4"
+    },
+    "state": {
+     "path": "traces/v0.3__fullrun/state.jsonl",
+     "bytes": 167777,
+     "sha256": "0c57823625d4fd4d6cc048d9e91322e724be43595ed41783052a615d0e98c94f"
+    },
+    "input": {
+     "path": "traces/v0.3__fullrun/input.json",
+     "bytes": 28898,
+     "sha256": "887283a4e43b280a4340a21d2ec33736d03946959dde6fe213e11cf387b31ae1"
+    },
+    "result": {
+     "path": "traces/v0.3__fullrun/result.json",
+     "bytes": 834,
+     "sha256": "30e1026a85d8d9adcf94d6a20c0b74ab4ff5db0ab246f6787e6ed6e46c489f8f"
+    }
+   },
+   "scenes": [
+    {
+     "scene_id": "hall",
+     "frames": 112,
+     "outcome": "clear",
+     "kills": 3,
+     "score": 230,
+     "hp_end": 100
+    },
+    {
+     "scene_id": "forge",
+     "frames": 118,
+     "outcome": "clear",
+     "kills": 4,
+     "score": 240,
+     "hp_end": 100
+    },
+    {
+     "scene_id": "sink",
+     "frames": 224,
+     "outcome": "clear",
+     "kills": 4,
+     "score": 224,
+     "hp_end": 84
+    },
+    {
+     "scene_id": "throne",
+     "frames": 153,
+     "outcome": "clear",
+     "kills": 1,
+     "score": 210,
+     "hp_end": 100
+    }
+   ]
+  },
+  {
    "id": "v0.3__hall",
+   "kind": "scene",
    "tag": "v0.3",
    "version": "0.3.0",
    "commit": "96b795a",
@@ -473,55 +618,8 @@
    }
   },
   {
-   "id": "v0.3__forge",
-   "tag": "v0.3",
-   "version": "0.3.0",
-   "commit": "96b795a",
-   "commit_full": "96b795a6f71c5e4bd566e13f8565308d46f35b93",
-   "scene_id": "forge",
-   "scene_name": "熔炉回廊",
-   "seed": 16701,
-   "fps": 30,
-   "tick_hz": 60,
-   "frames": 157,
-   "duration_ms": 5233,
-   "outcome": "clear",
-   "score": 200,
-   "kills": 4,
-   "hp_end": 60,
-   "rank": "A",
-   "digest": "c05ba893",
-   "input_events": 137,
-   "keyframes": [
-    "traces/v0.3__forge/keyframes/frame_00000.png",
-    "traces/v0.3__forge/keyframes/frame_00078.png",
-    "traces/v0.3__forge/keyframes/frame_00156.png"
-   ],
-   "files": {
-    "video": {
-     "path": "traces/v0.3__forge/video.mp4",
-     "bytes": 75310,
-     "sha256": "b303dd7239df01c1f6bf05ac415e4dcc5efe10efda5cb999865fdb3cd5faea6a"
-    },
-    "state": {
-     "path": "traces/v0.3__forge/state.jsonl",
-     "bytes": 41790,
-     "sha256": "2500fdeaea206f95444b43f8de8e38e6e1f7bc7026eaf64ea95fa7d0ab775964"
-    },
-    "input": {
-     "path": "traces/v0.3__forge/input.json",
-     "bytes": 13658,
-     "sha256": "5d21307be08d1f388f85a4c8d91e28e04447ca9be0d436b73a4ced8e2916ab8c"
-    },
-    "result": {
-     "path": "traces/v0.3__forge/result.json",
-     "bytes": 235,
-     "sha256": "f5532df2e3055276213177470bd55fd66416ae6a72af170209626e787859b3e3"
-    }
-   }
-  },
-  {
    "id": "v0.3__sink",
+   "kind": "scene",
    "tag": "v0.3",
    "version": "0.3.0",
    "commit": "96b795a",
@@ -570,6 +668,7 @@
   },
   {
    "id": "v0.3__throne",
+   "kind": "scene",
    "tag": "v0.3",
    "version": "0.3.0",
    "commit": "96b795a",
@@ -590,6 +689,7 @@
    "input_events": 52,
    "keyframes": [
     "traces/v0.3__throne/keyframes/frame_00000.png",
+    "traces/v0.3__throne/keyframes/frame_00014.png",
     "traces/v0.3__throne/keyframes/frame_00074.png",
     "traces/v0.3__throne/keyframes/frame_00148.png"
    ],
@@ -615,8 +715,58 @@
      "sha256": "b7ed41cb5d73df6e12bac7d8cca498188674bd73cf228d1b2519907aa7c4d872"
     }
    }
+  },
+  {
+   "id": "v0.3__throne_defeat",
+   "kind": "defeat",
+   "tag": "v0.3",
+   "version": "0.3.0",
+   "commit": "dc06633",
+   "commit_full": "dc066337bdc8ec57c6e4702d33bb65166e1c4a69",
+   "scene_id": "throne",
+   "scene_name": "终末王座",
+   "seed": 16701,
+   "fps": 30,
+   "tick_hz": 60,
+   "frames": 628,
+   "duration_ms": 20933,
+   "outcome": "defeat",
+   "score": 0,
+   "kills": 0,
+   "hp_end": 0,
+   "rank": "-",
+   "digest": "63c31d1a",
+   "input_events": 1,
+   "keyframes": [
+    "traces/v0.3__throne_defeat/keyframes/frame_00000.png",
+    "traces/v0.3__throne_defeat/keyframes/frame_00314.png",
+    "traces/v0.3__throne_defeat/keyframes/frame_00627.png"
+   ],
+   "files": {
+    "video": {
+     "path": "traces/v0.3__throne_defeat/video.mp4",
+     "bytes": 220442,
+     "sha256": "826fa47408068c8b2defe9951af0cdd071edbc04fbd7ecd68663d28a77963761"
+    },
+    "state": {
+     "path": "traces/v0.3__throne_defeat/state.jsonl",
+     "bytes": 151898,
+     "sha256": "cc6b6b60c96f31ce1fb373c0df063c1c3bd3e5efcd03a622104b0ff979fe1728"
+    },
+    "input": {
+     "path": "traces/v0.3__throne_defeat/input.json",
+     "bytes": 3918,
+     "sha256": "61e58cb62d55d4d9aa48b3f1e8f07fe9768532cd91b3a30581f58de419dc5dc6"
+    },
+    "result": {
+     "path": "traces/v0.3__throne_defeat/result.json",
+     "bytes": 255,
+     "sha256": "346771510f17ceb1579434f758ccc632e04bd3ec6b8d578df95096d20fc9588b"
+    }
+   }
   }
  ],
- "total_frames": 1798,
- "total_duration_ms": 59933
+ "total_frames": 3033,
+ "total_duration_ms": 101099,
+ "head_commit": "dc06633"
 }

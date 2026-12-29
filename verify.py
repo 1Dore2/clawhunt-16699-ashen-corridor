@@ -90,11 +90,12 @@ def do_structure(ck):
     # index
     idx = load_index()
     traces = idx.get("traces", [])
-    ck.check("index has 12 traces", len(traces) == 12, "n=%d" % len(traces))
+    ck.check("index has 14 traces", len(traces) == 14, "n=%d" % len(traces))
     ids = sorted(t["id"] for t in traces)
     expect_ids = sorted("%s__%s" % (t, s) for t in TAGS for s in SCENES)
-    ck.check("index ids == 12 combos", ids == expect_ids)
-    ck.check("index total_frames == 1798", idx.get("total_frames") == 1798, str(idx.get("total_frames")))
+    ck.check("index has 12 combo traces", all(x in ids for x in expect_ids))
+    ck.check("index has extras fullrun+defeat", "v0.3__fullrun" in ids and "v0.3__throne_defeat" in ids)
+    ck.check("index total_frames == 3033", idx.get("total_frames") == 3033, str(idx.get("total_frames")))
     for e in traces:
         d = e["id"]
         for fn in ["video.mp4", "state.jsonl", "input.json", "result.json"]:
@@ -201,13 +202,25 @@ def do_align(ck):
         ck.check("frames result==index " + d, res["frames"] == n)
         # frame 连续 + t_ms 公式 + meta 一致
         ok_f = True; ok_t = True; ok_m = True
+        is_full = e.get("kind") == "fullrun"
         for i, s in enumerate(states):
             if s.get("frame") != i: ok_f = False
             if s.get("t_ms") != round(i * 1000 / FPS): ok_t = False
-            if s.get("scene_id") != e["scene_id"] or s.get("tag") != e["tag"]: ok_m = False
+            if is_full:
+                if s.get("tag") != e["tag"] or s.get("scene_id") not in SCENES: ok_m = False
+            elif s.get("scene_id") != e["scene_id"] or s.get("tag") != e["tag"]:
+                ok_m = False
         ck.check("frame contiguous " + d, ok_f)
         ck.check("t_ms == round(frame*1000/30) " + d, ok_t)
         ck.check("state meta (scene/tag) " + d, ok_m)
+        if is_full:
+            order = [s.get("scene_id") for s in states]
+            seq = []
+            for x in order:
+                if not seq or seq[-1] != x: seq.append(x)
+            ck.check("fullrun scene sequence hall>forge>sink>throne", seq == SCENES, str(seq))
+            ck.check("fullrun scene_index 1..4", [s.get("scene_index") for s in states] == sorted(s.get("scene_index") for s in states))
+            ck.check("fullrun result scene sum frames", sum(x["frames"] for x in e.get("scenes", [])) == n)
         # input
         ck.check("input fps/tick " + d, inp.get("fps") == FPS and inp.get("tick_hz") == TICK)
         ck.check("per_frame_keys len " + d, len(inp.get("per_frame_keys", [])) == n)
@@ -217,7 +230,10 @@ def do_align(ck):
         ck.check("events tick monotonic " + d, all(ev[i]["tick"] <= ev[i + 1]["tick"] for i in range(len(ev) - 1)))
         # result
         ck.check("result outcome == last phase " + d, res["outcome"] == states[-1]["phase"])
-        ck.check("result kills == last kills " + d, res["kills"] == states[-1]["kills"])
+        if is_full:
+            ck.check("fullrun kills == sum scene kills " + d, res["kills"] == sum(x["kills"] for x in res.get("scenes", [])))
+        else:
+            ck.check("result kills == last kills " + d, res["kills"] == states[-1]["kills"])
         ck.check("result duration_ms " + d, res["duration_ms"] == round(n * 1000 / FPS))
         ck.check("digest index==result " + d, e["digest"] == res["digest"])
         # video frame count (ffprobe if available)
@@ -235,14 +251,21 @@ def do_align(ck):
 def do_locate(ck):
     idx = load_index()
     by = {}
+    by_id = {}
     for e in idx["traces"]:
-        by[(e["tag"], e["scene_id"])] = e
+        by_id[e["id"]] = e
+        if e.get("kind", "scene") == "scene":
+            by[(e["tag"], e["scene_id"])] = e
     rv = [json.loads(l) for l in open(p("reviews", "reviews.jsonl"), encoding="utf-8") if l.strip()]
-    ck.check("reviews count == 16", len(rv) == 16, str(len(rv)))
+    ck.check("reviews count == 18", len(rv) == 18, str(len(rv)))
     ck.check("review ids unique", len(set(r["id"] for r in rv)) == len(rv))
     for r in rv:
-        key = (r["version"], r["scene_id"])
-        e = by.get(key)
+        if r.get("trace_id"):
+            e = by_id.get(r["trace_id"])
+            key = r["trace_id"]
+        else:
+            key = (r["version"], r["scene_id"])
+            e = by.get(key)
         ck.check("locate tag/scene " + r["id"], e is not None, str(key))
         if not e:
             continue
@@ -251,6 +274,10 @@ def do_locate(ck):
         ck.check("locate t_ms matches frame " + r["id"], int(r["t_ms"]) == round(int(r["frame"]) * 1000 / 30),
                  "%s vs %s" % (r["t_ms"], round(int(r["frame"]) * 1000 / 30)))
         ck.check("locate evidence exists " + r["id"], os.path.isfile(p(*r["evidence"].split("/"))), r["evidence"])
+        mf = re.search(r"frame_(\d+)\.png$", r["evidence"])
+        if mf:
+            ck.check("locate evidence frame == review frame " + r["id"], int(mf.group(1)) == int(r["frame"]),
+                     "%s vs %s" % (mf.group(1), r["frame"]))
         ck.check("locate steps/expected/actual " + r["id"],
                  bool(str(r.get("steps", "")).strip()) and bool(str(r.get("expected", "")).strip())
                  and bool(str(r.get("actual", "")).strip()))

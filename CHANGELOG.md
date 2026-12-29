@@ -16,7 +16,15 @@
 - 四场景（hall/forge/sink/throne）基础敌人：slime ×3 / ×4；无技能、无 Boss、无结算
 - 60Hz 确定性模拟 + mulberry32 种子 + 机器人可重放轨迹
 
-## 交付包（final commit，main HEAD）
+## 交付包 v2（QA 首轮后补充：dc06633 起）
+- + 2 条整局轨迹：`v0.3__fullrun`（四场景连战，607 帧 / 20.2s / score 904 / rank S，`scene_index` 1→4）
+  与 `v0.3__throne_defeat`（throne 空输入挂机 → 628 帧 defeat）
+- 评审 evidence 全部改为「引用帧 == 关键帧号」；+ RV-17 / RV-18（18 条）
+- `project/src/core/trace.ts`：+ `recordFullRun` / `recordIdleTrace`（rebuild dist）
+- verify.py：14 条轨迹；fullrun 序列检查；evidence 帧号 == frame 检查
+- 修正对齐文案（≤1 帧口径）；补干净环境 `npm ci && npm run build` 实测日志
+
+## 交付包 v1（final commit，main HEAD）
 - `traces/`：12 条轨迹（3 tag × 4 场景）：video.mp4 + state.jsonl + input.json + result.json + keyframes
 - `reviews/`：16 条评审条目 + 3 篇 ISSUE 复现
 - `verify.py`：--structure / --run / --align / --locate / --sources / --all

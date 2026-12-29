@@ -1,0 +1,56 @@
+{
+ "tag": "v0.3",
+ "version": "0.3.0",
+ "scene_id": "fullrun",
+ "seed": 20261229,
+ "frames": 607,
+ "digest": "aca058ac",
+ "outcome": "clear",
+ "duration_ms": 20233,
+ "kills": 12,
+ "score": 904,
+ "hp_end": 100,
+ "cleared": true,
+ "scenes": [
+  {
+   "scene_id": "hall",
+   "frames": 112,
+   "outcome": "clear",
+   "kills": 3,
+   "score": 230,
+   "hp_end": 100
+  },
+  {
+   "scene_id": "forge",
+   "frames": 118,
+   "outcome": "clear",
+   "kills": 4,
+   "score": 240,
+   "hp_end": 100
+  },
+  {
+   "scene_id": "sink",
+   "frames": 224,
+   "outcome": "clear",
+   "kills": 4,
+   "score": 224,
+   "hp_end": 84
+  },
+  {
+   "scene_id": "throne",
+   "frames": 153,
+   "outcome": "clear",
+   "kills": 1,
+   "score": 210,
+   "hp_end": 100
+  }
+ ],
+ "rank": "S",
+ "kind": "fullrun",
+ "scenes_order": [
+  "hall",
+  "forge",
+  "sink",
+  "throne"
+ ]
+}

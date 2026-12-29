@@ -1,16 +1,17 @@
 # 灰烬回廊 Ashen Corridor — ClawHunt #16699「B3 游玩轨迹·独立中型项目·困难·#07687」
 
 自研 2D 动作 Roguelite（TypeScript + HTML5 Canvas，轻量引擎，**无外部运行时依赖**）的
-**游玩轨迹** 交付包：3 个版本 tag × 4 个场景 = 12 条「画面·操作·结果」按时间对齐的录制，
-附带可运行工程、版本历史、试玩评审与五项自检脚本。
+**游玩轨迹** 交付包：3 个版本 tag × 4 个场景 = 12 条场景轨迹（画面·操作·结果 按时间对齐的录制）
++ 1 条 v0.3 四场景连战整局（`v0.3__fullrun`，607 帧）+ 1 条 v0.3 挂机败北（`v0.3__throne_defeat`，628 帧）
+= 14 条轨迹，附带可运行工程、版本历史、试玩评审与五项自检脚本。
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
 | `project/` | 可运行工程：`src/core/{sim,trace,version}.ts`、`src/render/render.ts`、`src/game/boot.ts`、`dist/game.js`、`index.html`、`assets/`、`design/gdd.md`、`tools/`、`tests/` |
-| `traces/` | 12 条轨迹：`v0.1__hall` … `v0.3__throne`；每条 video.mp4 + state.jsonl + input.json + result.json + keyframes/；入口 `traces/index.json` |
-| `reviews/` | `reviews.jsonl` 16 条评审 + `issues/ISSUE-01..03.md` + `README.md`（字段字典） |
+| `traces/` | 14 条轨迹：12 条 `v0.1__hall` … `v0.3__throne` + `v0.3__fullrun`（四场景连战整局）+ `v0.3__throne_defeat`（挂机败北）；每条 video.mp4 + state.jsonl + input.json + result.json + keyframes/；入口 `traces/index.json` |
+| `reviews/` | `reviews.jsonl` 18 条评审 + `issues/ISSUE-01..03.md` + `README.md`（字段字典） |
 | `versions/VERSIONS.json` | tag → commit → 能力开关 → 构建/运行命令 |
 | `docs/format_spec.md` | 结构 / 格式 / 时间对齐规则 / 字段字典 |
 | `docs/compliance.md`、`SOURCES.md`、`LICENSE` | 合规、逐文件来源、授权（含 AI 训练与评测） |
@@ -53,7 +54,7 @@ node project/tests/run_tests.js               # TESTS PASS: 22 passed, 0 failed
 
 ## 可供量
 
-本单 1 套 = 3 版本 × 4 场景 = 12 条轨迹（1,798 帧 / 59,933 ms）；同类可供量 **1–2 套/周**，
+本单 1 套 = 3 版本 × 4 场景 = 12 条场景轨迹 + 2 条整局/败北轨迹 = 14 条（3,033 帧 / 101,099 ms）；同类可供量 **1–2 套/周**，
 场景数 / 难度 / 版本数 / 轨迹时长可按客户要求调整。详见 `AVAILABILITY.md`。
 
 ## 来源与授权
@@ -61,3 +62,16 @@ node project/tests/run_tests.js               # TESTS PASS: 22 passed, 0 failed
 - 全部代码、素材、轨迹、评审为本单新写 / 自生成 / 自录制，无第三方代码或素材；逐文件清单见 `SOURCES.md`。
 - 授权客户与 ClawHunt 用于 AI 模型训练与评测，并允许改写加工、再分发；详见 `LICENSE`。
 - 不含真实生产数据、凭证、个人隐私。
+## 版本说明（CAPS 能力开关）
+
+v0.1 / v0.2 / v0.3 是同一套代码的三个可运行快照：差异集中在 `project/src/core/version.ts` 的
+`GAME_VERSION` 与 `CAPS`（skills / charger / archer / floors / settlement / boss），
+每个 tag 都提交了重新编译的 `project/dist/game.js`。行为差异有 12 条场景轨迹实证
+（v0.1 四场景全为 slime、无 rank；v0.2 出现 charger/archer 与 K 技能；v0.3 出现 Boss 与 rank）。
+
+## 规模说明（如实）
+
+- 代码：约 750 行 TypeScript（sim ~400 / trace ~200 / render ~150 / boot ~90）+ 工具与测试。
+- 内容：4 场景、4 种敌人（含 Boss）、1 个玩家技能 + 闪避、评分与 S/A/B/C 评级。
+- 轨迹：14 条 = 12 条场景轨迹 + 全流程连战 1 条 + 挂机败北 1 条，共 3,033 帧 / 101.1 秒。
+- 自评规模：独立中型项目（困难）；如需更大体量（更多敌人/关卡/系统）可按 AVAILABILITY 扩量。

@@ -26,15 +26,16 @@
 │   ├─ tools/{smoke,make_trace,serve,gen_assets}.js|mjs
 │   └─ tests/run_tests.js     22 条核心规则单测
 ├─ traces/
-│   ├─ index.json            12 条轨迹的索引（frames / score / digest / sha256 / commit …）
-│   └─ <tag>__<scene>/        v0.1__hall … v0.3__throne（3×4=12）
+│   ├─ index.json            14 条轨迹的索引（frames / score / digest / sha256 / commit …）
+│   ├─ <tag>__<scene>/        v0.1__hall … v0.3__throne（3×4=12）
+│   └─ v0.3__fullrun/、v0.3__throne_defeat/   四场景连战整局（scene_id=fullrun）/ 挂机败北（scene_id=throne）
 │       ├─ video.mp4         640×360, 30fps, H.264, 无音轨, 帧数 = frames
 │       ├─ state.jsonl        逐帧状态快照（每行一帧）
 │       ├─ input.json         输入事件 + 逐帧按键
 │       ├─ result.json        结局 / 分数 / 评级
 │       └─ keyframes/frame_XXXXX.png   首 / 中 / 末 关键帧
 ├─ reviews/
-│   ├─ reviews.jsonl          16 条评审条目
+│   ├─ reviews.jsonl          18 条评审条目
 │   ├─ issues/ISSUE-01..03.md 3 条问题复现
 │   └─ README.md              字段字典
 ├─ verification/              本次交付跑过的原始输出（verify-*.txt）
@@ -50,12 +51,17 @@
 ## 3. 时间对齐规则
 
 - 逻辑步进 60Hz（`tick_hz=60`），视频 30fps（`fps=30`）→ 每 2 tick 采 1 帧：第 `frame` 帧 = 第 `2*frame+1` 个 tick 结束时的状态快照。
-- 所有时间戳从同一 `t0 = 0 ms` 起算：`t_ms = round(frame * 1000 / 30)`（误差 ≤ 0.5 帧）。
+- 所有时间戳从同一 `t0 = 0 ms` 起算：`t_ms = round(frame * 1000 / 30)`。
+  帧 `i` 的状态 = 第 `2i` 与 `2i+1` 两个 tick 执行完之后；采样时刻与 `t_ms` 的偏差 ≤ 1 个 tick（16.7ms，即 ≤ 0.5 帧），
+  视频第 `i` 帧显示的就是这一状态 → 三要素按「帧号相等」对齐，误差 ≤ 1 帧（承诺指标）。
   例：frame 15 → 500 ms；frame 30 → 1000 ms。
 - 视频由同样的 640×360 画布逐帧截图后 `ffmpeg -framerate 30` 编码，第 i 张截图 = 第 i 帧
   → 视频帧号 == state.jsonl 的 `frame` 列 == `input.json` 的 `frame` 字段。
 - `input.json` 的 `events[].tick` 是 60Hz tick（0 起），`events[].t_ms = round(tick*1000/60)`，
-  `events[].frame = floor(tick/2)` —— 表示该 tick 开始生效的按键组合。
+  `events[].frame = floor(tick/2)` —— 表示该 tick 开始生效的按键组合（tick 级权威操作流）。
+- 两条额外轨迹：`v0.3__fullrun`（seed 20261229，四场景依序 hall→forge→sink→throne，每场景独立 createSim；
+  state 额外带 `scene_index` 1..4，result 带 `scenes[]` 分场景明细，outcome=clear / score 904 / rank S）；
+  `v0.3__throne_defeat`（seed 16701，throne 空输入挂机 → 628 帧 defeat）。v0.3 的 12 条场景轨迹之外另计。
 - 校验：`python verify.py --align`（单调、t_ms 公式、视频帧数=state 行数=result.frames、
   输入事件落在 [0, frames-1]、ffprobe 实测）。
 
@@ -83,7 +89,7 @@
 |---|---|
 | `fps` / `tick_hz` / `t0_ms` | 30 / 60 / 0 |
 | `events[]` | `{tick, t_ms, frame, keys}`，`keys` 为空格分隔的按下键（`w a s d j k space`），空串 = 全松开 |
-| `per_frame_keys[]` | 长度 = frames；每帧对应的按键数组（与 `events` 最后状态一致） |
+| `per_frame_keys[]` | 长度 = frames；每帧第二个 tick 的按键数组。**完整操作流以 `events` 为权威源**（tick 级，含两次 tick 之间的变化） |
 
 ### result.json
 

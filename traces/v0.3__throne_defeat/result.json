@@ -1,0 +1,16 @@
+{
+ "tag": "v0.3",
+ "version": "0.3.0",
+ "scene_id": "throne",
+ "seed": 16701,
+ "frames": 628,
+ "digest": "63c31d1a",
+ "outcome": "defeat",
+ "duration_ms": 20933,
+ "kills": 0,
+ "score": 0,
+ "hp_end": 0,
+ "cleared": false,
+ "rank": "-",
+ "kind": "defeat"
+}

@@ -1,12 +1,12 @@
-== structure checks: 269
-VERIFY PASS: 269 checks, 269 passed, 0 failed
+== structure checks: 311
+VERIFY PASS: 311 checks, 311 passed, 0 failed
 == run checks: 27
 VERIFY PASS: 27 checks, 27 passed, 0 failed
   (ffprobe 可用)
-== align checks: 192
-VERIFY PASS: 192 checks, 192 passed, 0 failed
-== locate checks: 129
-VERIFY PASS: 129 checks, 129 passed, 0 failed
+== align checks: 227
+VERIFY PASS: 227 checks, 227 passed, 0 failed
+== locate checks: 161
+VERIFY PASS: 161 checks, 161 passed, 0 failed
 == sources checks: 23
 VERIFY PASS: 23 checks, 23 passed, 0 failed
 VERIFY ALL: PASS
