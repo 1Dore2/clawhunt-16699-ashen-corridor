@@ -153,6 +153,75 @@ namespace AC {
     return ((h >>> 0).toString(16)).padStart(8, "0");
   }
 }
+
+namespace AC {
+  // ============================== 额外轨迹：整局（四场景连战）/ 败北（挂机） ==============================
+  export function recordIdleTrace(sceneId: string, seed: number, maxFrames: number): RecordedTrace {
+    const sim = createSim(sceneId, seed);
+    const states: any[] = []; const events: any[] = []; const perFrameKeys: string[][] = [];
+    const zero = emptyInput();
+    events.push({ tick: 0, t_ms: 0, frame: 0, keys: "" });
+    let f = 0;
+    for (f = 0; f < maxFrames; f++) {
+      for (let k = 0; k < 2; k++) step(sim, zero);
+      states.push(snapshot(sim, f));
+      perFrameKeys.push([]);
+      if (sim.phase !== "combat") break;
+    }
+    const frames = states.length;
+    return { scene_id: sceneId, version: GAME_VERSION, tag: GAME_TAG, seed: seed,
+      fps: FPS, tick_hz: TICK_HZ, frames: frames, states: states, events: events,
+      per_frame_keys: perFrameKeys, result: resultOf(sim, frames, sim.player.hp) };
+  }
+
+  export function recordFullRun(seed: number, maxFramesPerScene: number): RecordedTrace {
+    const states: any[] = []; const events: any[] = []; const perFrameKeys: string[][] = [];
+    let gframe = 0; let prevSig = ""; let lastArr: string[] = [];
+    const scene_results: any[] = [];
+    let totalKills = 0; let totalScore = 0; let clearedAll = true; let finalHp = 0;
+    for (let si = 0; si < SCENE_ORDER.length; si++) {
+      const sid = SCENE_ORDER[si];
+      const sim = createSim(sid, seed);
+      let f = 0;
+      for (f = 0; f < maxFramesPerScene; f++) {
+        for (let k = 0; k < 2; k++) {
+          const tick = gframe * 2 + k;
+          const keys = botKeys(sim);
+          const arr: string[] = [];
+          for (const kk in keys) if (keys[kk]) arr.push(kk);
+          arr.sort();
+          const sig = arr.join("+");
+          if (sig !== prevSig) {
+            events.push({ tick: tick, t_ms: Math.round(tick * 1000 / TICK_HZ), frame: gframe, keys: arr.join(" ") });
+            prevSig = sig;
+          }
+          lastArr = arr;
+          step(sim, keysToInput(keys));
+        }
+        const sn = snapshot(sim, gframe);
+        sn.scene_index = si + 1;
+        states.push(sn);
+        perFrameKeys.push(lastArr);
+        gframe++;
+        if (sim.phase !== "combat") break;
+      }
+      const hpEnd = Math.max(0, Math.round(sim.player.hp));
+      const sscore = sim.score + (sim.phase === "clear" ? hpEnd : 0);
+      scene_results.push({ scene_id: sid, frames: f + 1, outcome: sim.phase, kills: sim.kills, score: sscore, hp_end: hpEnd });
+      totalKills += sim.kills; totalScore += sscore; finalHp = hpEnd;
+      if (sim.phase !== "clear") { clearedAll = false; break; }
+    }
+    const frames = states.length;
+    const res: any = { outcome: clearedAll ? "clear" : "defeat", frames: frames,
+      duration_ms: Math.round(frames * 1000 / FPS), kills: totalKills, score: totalScore,
+      hp_end: finalHp, cleared: clearedAll, scenes: scene_results };
+    if (CAPS.settlement) res.rank = rankFor(clearedAll, totalScore, finalHp);
+    return { scene_id: "fullrun", version: GAME_VERSION, tag: GAME_TAG, seed: seed,
+      fps: FPS, tick_hz: TICK_HZ, frames: frames, states: states, events: events,
+      per_frame_keys: perFrameKeys, result: res };
+  }
+}
+
 namespace AC {
   export namespace Trace {
     export const recordTrace = AC.recordTrace;
@@ -160,5 +229,7 @@ namespace AC {
     export const traceDigest = AC.traceDigest;
     export const botKeys = AC.botKeys;
     export const keysToInput = AC.keysToInput;
+    export const recordIdleTrace = AC.recordIdleTrace;
+    export const recordFullRun = AC.recordFullRun;
   }
 }

@@ -616,6 +616,94 @@ var AC;
     AC.traceDigest = traceDigest;
 })(AC || (AC = {}));
 (function (AC) {
+    // ============================== 额外轨迹：整局（四场景连战）/ 败北（挂机） ==============================
+    function recordIdleTrace(sceneId, seed, maxFrames) {
+        const sim = AC.createSim(sceneId, seed);
+        const states = [];
+        const events = [];
+        const perFrameKeys = [];
+        const zero = AC.emptyInput();
+        events.push({ tick: 0, t_ms: 0, frame: 0, keys: "" });
+        let f = 0;
+        for (f = 0; f < maxFrames; f++) {
+            for (let k = 0; k < 2; k++)
+                AC.step(sim, zero);
+            states.push(AC.snapshot(sim, f));
+            perFrameKeys.push([]);
+            if (sim.phase !== "combat")
+                break;
+        }
+        const frames = states.length;
+        return { scene_id: sceneId, version: AC.GAME_VERSION, tag: AC.GAME_TAG, seed: seed,
+            fps: AC.FPS, tick_hz: AC.TICK_HZ, frames: frames, states: states, events: events,
+            per_frame_keys: perFrameKeys, result: AC.resultOf(sim, frames, sim.player.hp) };
+    }
+    AC.recordIdleTrace = recordIdleTrace;
+    function recordFullRun(seed, maxFramesPerScene) {
+        const states = [];
+        const events = [];
+        const perFrameKeys = [];
+        let gframe = 0;
+        let prevSig = "";
+        let lastArr = [];
+        const scene_results = [];
+        let totalKills = 0;
+        let totalScore = 0;
+        let clearedAll = true;
+        let finalHp = 0;
+        for (let si = 0; si < AC.SCENE_ORDER.length; si++) {
+            const sid = AC.SCENE_ORDER[si];
+            const sim = AC.createSim(sid, seed);
+            let f = 0;
+            for (f = 0; f < maxFramesPerScene; f++) {
+                for (let k = 0; k < 2; k++) {
+                    const tick = gframe * 2 + k;
+                    const keys = AC.botKeys(sim);
+                    const arr = [];
+                    for (const kk in keys)
+                        if (keys[kk])
+                            arr.push(kk);
+                    arr.sort();
+                    const sig = arr.join("+");
+                    if (sig !== prevSig) {
+                        events.push({ tick: tick, t_ms: Math.round(tick * 1000 / AC.TICK_HZ), frame: gframe, keys: arr.join(" ") });
+                        prevSig = sig;
+                    }
+                    lastArr = arr;
+                    AC.step(sim, AC.keysToInput(keys));
+                }
+                const sn = AC.snapshot(sim, gframe);
+                sn.scene_index = si + 1;
+                states.push(sn);
+                perFrameKeys.push(lastArr);
+                gframe++;
+                if (sim.phase !== "combat")
+                    break;
+            }
+            const hpEnd = Math.max(0, Math.round(sim.player.hp));
+            const sscore = sim.score + (sim.phase === "clear" ? hpEnd : 0);
+            scene_results.push({ scene_id: sid, frames: f + 1, outcome: sim.phase, kills: sim.kills, score: sscore, hp_end: hpEnd });
+            totalKills += sim.kills;
+            totalScore += sscore;
+            finalHp = hpEnd;
+            if (sim.phase !== "clear") {
+                clearedAll = false;
+                break;
+            }
+        }
+        const frames = states.length;
+        const res = { outcome: clearedAll ? "clear" : "defeat", frames: frames,
+            duration_ms: Math.round(frames * 1000 / AC.FPS), kills: totalKills, score: totalScore,
+            hp_end: finalHp, cleared: clearedAll, scenes: scene_results };
+        if (AC.CAPS.settlement)
+            res.rank = AC.rankFor(clearedAll, totalScore, finalHp);
+        return { scene_id: "fullrun", version: AC.GAME_VERSION, tag: AC.GAME_TAG, seed: seed,
+            fps: AC.FPS, tick_hz: AC.TICK_HZ, frames: frames, states: states, events: events,
+            per_frame_keys: perFrameKeys, result: res };
+    }
+    AC.recordFullRun = recordFullRun;
+})(AC || (AC = {}));
+(function (AC) {
     let Trace;
     (function (Trace) {
         Trace.recordTrace = AC.recordTrace;
@@ -623,6 +711,8 @@ var AC;
         Trace.traceDigest = AC.traceDigest;
         Trace.botKeys = AC.botKeys;
         Trace.keysToInput = AC.keysToInput;
+        Trace.recordIdleTrace = AC.recordIdleTrace;
+        Trace.recordFullRun = AC.recordFullRun;
     })(Trace = AC.Trace || (AC.Trace = {}));
 })(AC || (AC = {}));
 var AC;

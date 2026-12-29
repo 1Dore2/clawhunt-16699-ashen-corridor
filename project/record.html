@@ -29,7 +29,17 @@ window.__rec = {
     AC.draw(document.getElementById("c").getContext("2d"), window.__tr.states[i]);
     return document.getElementById("c").toDataURL("image/jpeg", q || 0.8);
   },
-  ascii: function (i) { return AC.Trace.asciiFrame(window.__tr.states[i]); }
+  ascii: function (i) { return AC.Trace.asciiFrame(window.__tr.states[i]); },
+  loadFullRun: function (seed, maxFramesPerScene) {
+    var tr = AC.Trace.recordFullRun(seed, maxFramesPerScene || 1500);
+    window.__tr = tr;
+    return { frames: tr.frames, result: tr.result, digest: AC.Trace.traceDigest(tr) };
+  },
+  loadIdle: function (scene, seed, maxFrames) {
+    var tr = AC.Trace.recordIdleTrace(scene, seed, maxFrames || 1500);
+    window.__tr = tr;
+    return { frames: tr.frames, result: tr.result, digest: AC.Trace.traceDigest(tr) };
+  }
 };
 </script>
 </body>
