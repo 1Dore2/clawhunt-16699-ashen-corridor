@@ -1,0 +1,7 @@
+date_utc=2026-12-29T14:25:23Z
+os=Microsoft Windows NT 10.0.19045.0
+powershell=7.6.9
+python=Python 3.12.10
+node=v24.19.0
+git=git version 2.55.0.windows.3
+ffmpeg=ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers

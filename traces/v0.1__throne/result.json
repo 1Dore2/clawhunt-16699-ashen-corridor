@@ -1,0 +1,14 @@
+{
+ "tag": "v0.1",
+ "version": "0.1.0",
+ "scene_id": "throne",
+ "seed": 16699,
+ "frames": 132,
+ "digest": "cd69a437",
+ "outcome": "clear",
+ "duration_ms": 4400,
+ "kills": 4,
+ "score": 240,
+ "hp_end": 100,
+ "cleared": true
+}

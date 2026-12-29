@@ -1,0 +1,60 @@
+{
+  "note": "8x8 像素掩码：X=主体色, o=高光/眼, .=透明。渲染层用矢量形状绘制；掩码用于像素化/缩略图等衍生用途。",
+  "chars": {
+    "X": "body",
+    "o": "eye",
+    ".": "empty"
+  },
+  "masks": {
+    "player": [
+      "....XX....",
+      "...XXXX...",
+      "...XooX...",
+      "...XXXX...",
+      "..XXXXXX..",
+      "..XXXXXX..",
+      ".XXXXXXXX.",
+      "...XXXX..."
+    ],
+    "slime": [
+      "..........",
+      "...XXXX...",
+      "..XXXXXX..",
+      ".XXoXXoXX.",
+      ".XXXXXXXX.",
+      ".XXXXXXXX.",
+      "..XXXXXX..",
+      ".........."
+    ],
+    "charger": [
+      ".....X....",
+      "....XXX...",
+      "...XXXXX..",
+      "..XXoXoXX.",
+      "...XXXXX..",
+      "....XXX...",
+      ".....X....",
+      ".........."
+    ],
+    "archer": [
+      "....XX....",
+      "...XXXX...",
+      "..XXooXX..",
+      "..XXXXXX..",
+      "...XXXX...",
+      "...XXXX...",
+      "..X.XX.X..",
+      ".........."
+    ],
+    "boss": [
+      "..XXXXXX..",
+      ".XXXXXXXX.",
+      ".XXoXXoXX.",
+      ".XXXXXXXX.",
+      ".XXXXXXXX.",
+      "..XXXXXX..",
+      ".X.XXXX.X.",
+      ".........."
+    ]
+  }
+}

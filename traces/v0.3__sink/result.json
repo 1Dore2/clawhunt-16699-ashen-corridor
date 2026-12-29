@@ -1,0 +1,15 @@
+{
+ "tag": "v0.3",
+ "version": "0.3.0",
+ "scene_id": "sink",
+ "seed": 16701,
+ "frames": 226,
+ "digest": "ed17c4d9",
+ "outcome": "clear",
+ "duration_ms": 7533,
+ "kills": 4,
+ "score": 216,
+ "hp_end": 76,
+ "cleared": true,
+ "rank": "A"
+}

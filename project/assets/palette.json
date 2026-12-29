@@ -1,0 +1,39 @@
+{
+  "note": "灰烬回廊 Ashen Corridor 调色板（自研，与 src/render/render.ts 中的颜色一致）",
+  "scenes": {
+    "hall": {
+      "bg": "#141024",
+      "floor": "#211a36",
+      "wall": "#3b2f63",
+      "accent": "#f2b45a"
+    },
+    "forge": {
+      "bg": "#1c0f0e",
+      "floor": "#2c1a15",
+      "wall": "#5a2a1a",
+      "accent": "#ff8a3d"
+    },
+    "sink": {
+      "bg": "#07131c",
+      "floor": "#0f2230",
+      "wall": "#1e4258",
+      "accent": "#5fd0ff"
+    },
+    "throne": {
+      "bg": "#0d0710",
+      "floor": "#1a0f1c",
+      "wall": "#3a1a3a",
+      "accent": "#d46bff"
+    }
+  },
+  "actors": {
+    "player": "#f7f3ff",
+    "slime": "#8f3a52",
+    "charger": "#c9482c",
+    "charger_tele": "#ffd166",
+    "archer": "#3aa8c9",
+    "boss": "#7a3bb5",
+    "boss_tele": "#ffb3ff",
+    "bullet": "#f2b45a"
+  }
+}

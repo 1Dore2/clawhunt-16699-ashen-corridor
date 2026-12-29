@@ -1,0 +1,15 @@
+{
+ "tag": "v0.3",
+ "version": "0.3.0",
+ "scene_id": "hall",
+ "seed": 16701,
+ "frames": 112,
+ "digest": "3c096fc0",
+ "outcome": "clear",
+ "duration_ms": 3733,
+ "kills": 3,
+ "score": 230,
+ "hp_end": 100,
+ "cleared": true,
+ "rank": "S"
+}

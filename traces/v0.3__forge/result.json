@@ -1,0 +1,15 @@
+{
+ "tag": "v0.3",
+ "version": "0.3.0",
+ "scene_id": "forge",
+ "seed": 16701,
+ "frames": 157,
+ "digest": "c05ba893",
+ "outcome": "clear",
+ "duration_ms": 5233,
+ "kills": 4,
+ "score": 200,
+ "hp_end": 60,
+ "cleared": true,
+ "rank": "A"
+}

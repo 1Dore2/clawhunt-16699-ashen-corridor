@@ -1,0 +1,63 @@
+{
+ "bundle_id": "16699",
+ "note": "3 个可运行里程碑 tag：v0.1 核心循环 / v0.2 战斗与敌人 / v0.3 关卡与结算",
+ "versions": [
+  {
+   "tag": "v0.1",
+   "version": "0.1.0",
+   "title": "核心循环",
+   "commit": "b07540b",
+   "commit_full": "b07540b2cd2943f2c6c211d46a74b37a352437e0",
+   "capabilities": {
+    "skills": false,
+    "charger": false,
+    "archer": false,
+    "floors": false,
+    "settlement": false,
+    "boss": false
+   },
+   "build": "cd project && npm ci && npm run build   (或直接用 tag 里已提交的 dist/game.js)",
+   "run": "node project/tools/smoke.js hall 150",
+   "run_browser": "cd project && node tools/serve.js 8080  # 打开 index.html",
+   "trace_dir": "traces/<tag>__<scene>"
+  },
+  {
+   "tag": "v0.2",
+   "version": "0.2.0",
+   "title": "战斗与敌人",
+   "commit": "80c5f2a",
+   "commit_full": "80c5f2a2410e38101c90b16b51b0fe59dee852e5",
+   "capabilities": {
+    "skills": true,
+    "charger": true,
+    "archer": true,
+    "floors": false,
+    "settlement": false,
+    "boss": false
+   },
+   "build": "cd project && npm ci && npm run build   (或直接用 tag 里已提交的 dist/game.js)",
+   "run": "node project/tools/smoke.js hall 150",
+   "run_browser": "cd project && node tools/serve.js 8080  # 打开 index.html",
+   "trace_dir": "traces/<tag>__<scene>"
+  },
+  {
+   "tag": "v0.3",
+   "version": "0.3.0",
+   "title": "关卡与结算",
+   "commit": "96b795a",
+   "commit_full": "96b795a6f71c5e4bd566e13f8565308d46f35b93",
+   "capabilities": {
+    "skills": true,
+    "charger": true,
+    "archer": true,
+    "floors": true,
+    "settlement": true,
+    "boss": true
+   },
+   "build": "cd project && npm ci && npm run build   (或直接用 tag 里已提交的 dist/game.js)",
+   "run": "node project/tools/smoke.js hall 150",
+   "run_browser": "cd project && node tools/serve.js 8080  # 打开 index.html",
+   "trace_dir": "traces/<tag>__<scene>"
+  }
+ ]
+}
