@@ -627,9 +627,9 @@ var AC;
 })(AC || (AC = {}));
 var AC;
 (function (AC) {
-    AC.GAME_VERSION = "0.1.0";
-    AC.GAME_TAG = "v0.1";
-    AC.CAPS = { skills: false, charger: false, archer: false, floors: false, settlement: false, boss: false };
+    AC.GAME_VERSION = "0.2.0";
+    AC.GAME_TAG = "v0.2";
+    AC.CAPS = { skills: true, charger: true, archer: true, floors: false, settlement: false, boss: false };
     AC.BUNDLE_ID = "16699";
 })(AC || (AC = {}));
 var AC;
