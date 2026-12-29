@@ -1,0 +1,57 @@
+$ npm ci --no-audit --no-fund
+
+added 1 package in 2s
+exit=0
+
+$ npm run build
+
+> ashen-corridor@0.3.0 build
+> tsc -p tsconfig.json
+exit=0
+
+$ npm test
+
+> ashen-corridor@0.3.0 test
+> node tests/run_tests.js
+
+ok   rng deterministic
+ok   hall 3 enemies  n=3
+ok   player hp 100
+ok   player start  100,290
+ok   snapshot t0
+ok   snapshot meta
+ok   ascii 12 rows  rows=12
+ok   ascii has player
+ok   rank S
+ok   rank A
+ok   rank B
+ok   rank C
+ok   rank none
+ok   light attack 18 dmg  hp=12
+ok   kill counted  kills=1 score=10
+ok   dash cd set  cd=1.20
+ok   lava hurts  hp=92
+ok   inHazard lava
+ok   inHazard miss
+ok   trace deterministic  3c096fc0
+ok   trace ends  clear
+ok   all scenes clear by bot  hall:112 forge:157 sink:219 throne:158
+TESTS PASS: 22 passed, 0 failed
+exit=0
+
+$ node tools/smoke.js hall 150
+[smoke] build=0.3.0 tag=v0.3 scene=hall frames=150
+[smoke] ok   loaded version=0.3.0
+[smoke] ok   frames>0 frames=112
+[smoke] ok   first_frame_render rows=12 cols=48 has_player=true
+[smoke] ok   deterministic digest=3c096fc0
+[smoke] ok   result_outcome outcome=clear
+[smoke] first_frame ascii (rows 4-7):
+................................................
+................................................
+................................S...............
+................................................
+SMOKE PASS build=0.3.0 scene=hall frames=112 checks=5 failed=0
+exit=0
+
+CLEAN BUILD: PASS
